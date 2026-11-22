@@ -6,13 +6,13 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.geom.Path2D;
 import java.util.Optional;
-import java.util.stream.IntStream;
 
 import ch.alpine.bridge.gfx.GeometricLayer;
 import ch.alpine.bridge.gfx.RenderInterface;
 import ch.alpine.sophis.crv.d2.SignedCurvature2D;
 import ch.alpine.sophis.srf.SurfaceMesh;
 import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.api.TensorUnaryOperator;
@@ -34,7 +34,7 @@ public record SurfaceMeshRender(SurfaceMesh surfaceMesh, ColorDataGradient color
   public void render(GeometricLayer geometricLayer, Graphics2D graphics) {
     graphics.setStroke(new BasicStroke());
     for (int[] face : surfaceMesh.faces()) {
-      Tensor polygon = Tensor.of(IntStream.of(face).mapToObj(surfaceMesh.vrt::get));
+      Tensor polygon = Slash.of(face, surfaceMesh.vrt::get);
       Optional<Scalar> optional = SignedCurvature2D.of( //
           polygon.get(0).extract(0, 2), //
           polygon.get(1).extract(0, 2), //
