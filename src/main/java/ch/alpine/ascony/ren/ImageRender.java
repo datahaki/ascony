@@ -6,6 +6,7 @@ import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 
 import ch.alpine.ascony.crv.Box2D;
+import ch.alpine.bridge.fig.plt.PolygonPlot;
 import ch.alpine.bridge.gfx.AffineTransforms;
 import ch.alpine.bridge.gfx.GeometricLayer;
 import ch.alpine.bridge.gfx.RenderInterface;
@@ -55,7 +56,7 @@ public class ImageRender implements RenderInterface {
   public void render(GeometricLayer geometricLayer, Graphics2D graphics) {
     if (DRAW_BOX) {
       graphics.setColor(Color.LIGHT_GRAY);
-      graphics.draw(geometricLayer.toPath2D(Box2D.polygon(cbb), true));
+      graphics.draw(geometricLayer.toPath2D(PolygonPlot.polygon(cbb), true));
     }
     geometricLayer.pushMatrix(pixel2model);
     graphics.drawImage(bufferedImage, AffineTransforms.of(geometricLayer.getMatrix()), null);
