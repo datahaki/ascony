@@ -1,7 +1,6 @@
 // code by jph
 package ch.alpine.ascony.reg;
 
-import ch.alpine.ascony.crv.Box2D;
 import ch.alpine.ascony.crv.EllipsePoints;
 import ch.alpine.bridge.fig.plt.PolygonPlot;
 import ch.alpine.bridge.gfx.RenderInterface;
