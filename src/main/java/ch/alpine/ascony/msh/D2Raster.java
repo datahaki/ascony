@@ -17,7 +17,7 @@ public abstract class D2Raster {
    * input to {@link Rescale}, and {@link ImageFormat}.
    * @see ArrayFunction */
   public final <T extends Tensor> Tensor of(ArrayFunction<T> arrayFunction, CoordinateBoundingBox cbb, int resolution) {
-    return Meshgrid.of(cbb, resolution).image(xy -> arrayFunction.apply(d2lift(xy)));
+    return Meshgrid.of(cbb, resolution).image(true, xy -> arrayFunction.apply(d2lift(xy)));
   }
 
   /** in some simple cases the implementation is just
