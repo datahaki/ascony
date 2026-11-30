@@ -4,9 +4,11 @@ package ch.alpine.ascony.ren;
 import java.awt.Color;
 import java.awt.FontMetrics;
 import java.awt.Graphics2D;
+import java.awt.Point;
 import java.util.OptionalInt;
 import java.util.function.Function;
 
+import ch.alpine.bridge.awt.TextAlign;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Flatten;
@@ -60,12 +62,8 @@ public record MatrixRender( //
           int tpy = piy + fheight * row;
           graphics.fillRect(tpx, tpy, width, fheight);
           String string = rounded.Get(row, col).toString();
-          int sw = fontMetrics.stringWidth(string);
-          String show = string;
-          graphics.setColor(new Color(255, 255, 255, 128));
-          graphics.drawString(show, tpx + width - sw - 1, tpy + fheight - 2);
           graphics.setColor(colorDataIndexed.getColor(row));
-          graphics.drawString(show, tpx + width - sw, tpy + fheight - 1);
+          TextAlign.WEST.draw(graphics, string, new Point(tpx + width, tpy + fheight / 2));
         }
       }
     }
