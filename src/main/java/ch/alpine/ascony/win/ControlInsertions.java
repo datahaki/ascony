@@ -1,11 +1,14 @@
 // code by jph
 package ch.alpine.ascony.win;
 
-import java.util.Iterator;
+import java.util.ArrayList;
+import java.util.List;
 
 import ch.alpine.sophus.api.GeodesicSpace;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.Unprotect;
+import ch.alpine.tensor.alg.AdjacentReduce;
 import ch.alpine.tensor.alg.Last;
 
 /** creates sequence of end points and midpoints
@@ -19,13 +22,12 @@ enum ControlInsertions {
   public static Tensor of(GeodesicSpace geodesicSpace, Tensor tensor) {
     if (Tensors.isEmpty(tensor))
       return Tensors.empty();
-    Tensor result = Tensors.reserve(tensor.length() + 1);
-    Iterator<Tensor> iterator = tensor.iterator();
-    Tensor prev = iterator.next();
-    result.append(prev);
-    while (iterator.hasNext())
-      result.append(geodesicSpace.midpoint(prev, prev = iterator.next()));
-    result.append(Last.of(tensor));
-    return result;
+    List<Tensor> list = new ArrayList<>(tensor.length() + 1);
+    list.add(tensor.get(0));
+    new AdjacentReduce(geodesicSpace::midpoint).apply(tensor).stream() //
+        .forEach(list::add);
+    if (1 < tensor.length())
+      list.add(Last.of(tensor));
+    return Unprotect.using(list);
   }
 }

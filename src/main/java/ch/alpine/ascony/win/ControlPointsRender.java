@@ -37,13 +37,13 @@ class ControlPointsRender implements RenderInterface {
   private static final Stroke STROKE = new BasicStroke(1.5f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_BEVEL, 0, new float[] { 3 }, 0);
 
   private class Midpoints {
-    private final ManifoldDisplay manifoldDisplay = ctrlInterface.manifoldDisplay();
+    private final ManifoldDisplay manifoldDisplay = controlPointsInterface.manifoldDisplay();
     private final Tensor midpoints;
     private final int index;
 
     Midpoints() {
       midpoints = ControlInsertions.of(manifoldDisplay.geodesicSpace(), getGeodesicControlPoints());
-      Tensor mouse = ctrlInterface.mouseSe2CState();
+      Tensor mouse = controlPointsInterface.mouseSe2CState();
       Tensor mouse_dist = Tensor.of(midpoints.stream() //
           .map(manifoldDisplay::point2xy) //
           .map(mouse.extract(0, 2)::subtract) //
@@ -62,7 +62,7 @@ class ControlPointsRender implements RenderInterface {
     public void mousePressed(MouseEvent mouseEvent) {
       if (!isPositioningEnabled())
         return;
-      Tensor mouse = ctrlInterface.mouseSe2CState();
+      Tensor mouse = controlPointsInterface.mouseSe2CState();
       switch (mouseEvent.getButton()) {
       case MouseEvent.BUTTON1:
         if (isPositioningOngoing()) {
@@ -74,9 +74,9 @@ class ControlPointsRender implements RenderInterface {
               .map(Vector2Norm::of));
           Optional<ArgMinValue> argMinValue = ArgMinValue.of(mouse_dist, getPositioningThreshold());
           min_index = argMinValue.map(ArgMinValue::index).orElse(null);
-          if (!isPositioningOngoing() && ctrlInterface.controlPointType().addRemove()) {
+          if (!isPositioningOngoing() && controlPointsInterface.controlPointType().addRemove()) {
             // insert
-            if (controlPointsSe2.length() < 2 || !ctrlInterface.controlPointType().indicateMidpoint()) {
+            if (controlPointsSe2.length() < 2 || !controlPointsInterface.controlPointType().indicateMidpoint()) {
               controlPointsSe2.points_se2().append(mouse);
               min_index = controlPointsSe2.length() - 1;
             } else {
@@ -88,7 +88,7 @@ class ControlPointsRender implements RenderInterface {
         }
         break;
       case MouseEvent.BUTTON3: // remove point
-        if (ctrlInterface.controlPointType().addRemove()) {
+        if (controlPointsInterface.controlPointType().addRemove()) {
           if (!isPositioningOngoing()) {
             Tensor mouse_dist = Tensor.of(controlPointsSe2.points_se2().stream() //
                 .map(mouse::subtract) //
@@ -107,22 +107,22 @@ class ControlPointsRender implements RenderInterface {
       }
     }
   };
+  private final ControlPointsInterface controlPointsInterface;
   private Se2Pos controlPointsSe2 = new Se2Pos(Tensors.empty());
   /** min_index is non-null while the user drags a control points */
   private Integer min_index = null;
   private boolean mousePositioning = true;
-  private final ControlPointsInterface ctrlInterface;
 
-  public ControlPointsRender(ControlPointsInterface ctrlInterface) {
-    this.ctrlInterface = ctrlInterface;
+  public ControlPointsRender(ControlPointsInterface controlPointsInterface) {
+    this.controlPointsInterface = controlPointsInterface;
   }
 
   @Override
   public void render(GeometricLayer geometricLayer, Graphics2D graphics) {
-    ManifoldDisplay manifoldDisplay = ctrlInterface.manifoldDisplay();
+    ManifoldDisplay manifoldDisplay = controlPointsInterface.manifoldDisplay();
     if (!isPositioningEnabled())
       return;
-    Tensor mouse = ctrlInterface.mouseSe2CState();
+    Tensor mouse = controlPointsInterface.mouseSe2CState();
     if (isPositioningOngoing())
       controlPointsSe2.points_se2().set(mouse, min_index);
     else {
@@ -145,7 +145,7 @@ class ControlPointsRender implements RenderInterface {
       }
       manifoldDisplay.showPoints(colorPair, RealScalar.ONE, Tensors.of(manifoldDisplay.xya2point(posit))) //
           .render(geometricLayer, graphics);
-      if (!hold && Tensors.nonEmpty(controlPointsSe2.points_se2()) && ctrlInterface.controlPointType().indicateMidpoint()) {
+      if (!hold && Tensors.nonEmpty(controlPointsSe2.points_se2()) && controlPointsInterface.controlPointType().indicateMidpoint()) {
         graphics.setColor(Color.RED);
         graphics.setStroke(STROKE);
         // TODO visualization can be enhanced
@@ -153,11 +153,11 @@ class ControlPointsRender implements RenderInterface {
         graphics.setStroke(new BasicStroke());
       }
     }
-    if (ctrlInterface.controlPointType().draw()) {
+    if (controlPointsInterface.controlPointType().draw()) {
       LeversRender leversRender = LeversRender.of( //
           manifoldDisplay, getGeodesicControlPoints(), null, geometricLayer, graphics);
       leversRender.renderSequence();
-      if (ctrlInterface.controlPointType().equals(ControlPointType.CURVYCURV))
+      if (controlPointsInterface.controlPointType().equals(ControlPointType.CURVYCURV))
         leversRender.renderIndexP();
     }
   }
@@ -182,14 +182,15 @@ class ControlPointsRender implements RenderInterface {
   }
 
   Scalar getPositioningThreshold() {
-    return PIXEL_THRESHOLD.divide(Sqrt.FUNCTION.apply(Abs.FUNCTION.apply(Det.of(ctrlInterface.model2Pixel()))));
+    return PIXEL_THRESHOLD.divide(Sqrt.FUNCTION.apply(Abs.FUNCTION.apply(Det.of(controlPointsInterface.model2Pixel()))));
   }
 
   /** @param control points as matrix of dimensions N x 3 */
   void setControlPointsSe2(Tensor control) {
     min_index = null;
     this.controlPointsSe2 = new Se2Pos(Tensor.of(control.stream() //
-        .map(row -> VectorQ.requireLength(row, 3).maps(Tensor::copy))));
+        .map(VectorQ.requireLength(3)) //
+        .map(Tensor::copy)));
   }
 
   /** @return control points as matrix of dimensions N x 3 */
@@ -206,6 +207,6 @@ class ControlPointsRender implements RenderInterface {
    * @param maxSize
    * @return */
   Tensor getGeodesicControlPoints(int skip, int maxSize) {
-    return controlPointsSe2.getGeodesicControlPoints(ctrlInterface.manifoldDisplay(), skip, maxSize);
+    return controlPointsSe2.getGeodesicControlPoints(controlPointsInterface.manifoldDisplay(), skip, maxSize);
   }
 }

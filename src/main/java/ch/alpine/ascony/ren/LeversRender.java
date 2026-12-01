@@ -318,7 +318,7 @@ public class LeversRender {
 
   public void renderLbsS2() {
     if (manifoldDisplay instanceof S2Display) {
-      Tensor poly = Tensors.empty();
+      Tensor poly = Tensors.reserve(sequence.length());
       graphics.setStroke(STROKE_TANGENT);
       for (Tensor p : sequence) {
         Scalar factor = ((Scalar) origin.dot(p)).reciprocal();
@@ -339,7 +339,7 @@ public class LeversRender {
     }
   }
 
-  private static final Tensor DOMAIN = Drop.tail(Subdivide.of(0.0, 1.0, 10), 1);
+  private static final Tensor DOMAIN = Drop.TAIL.of(Subdivide.of(0.0, 1.0, 10), 1);
 
   /** render points in sequence as polygon with geodesic edges */
   public void renderSurfaceP() {
