@@ -4,7 +4,6 @@ package ch.alpine.ascony.msh;
 import java.util.stream.IntStream;
 
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Unprotect;
 
 public enum Thinning {
   ;
@@ -22,7 +21,7 @@ public enum Thinning {
    * @param dy
    * @return list of references, i.e. NOT copies to input array */
   public static Tensor flatten(Tensor[][] forward, int dx, int dy) {
-    return Unprotect.using(IntStream.iterate(0, i -> i + dx) //
+    return Tensor.wrap(IntStream.iterate(0, i -> i + dx) //
         .limit(forward.length / dx) //
         .boxed() //
         .flatMap(i -> IntStream.iterate(0, j -> j + dy) //

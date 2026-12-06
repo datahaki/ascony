@@ -32,8 +32,8 @@ import ch.alpine.sophus.hs.HomogeneousSpace;
 import ch.alpine.sophus.hs.s.TSnMemberQ;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.ConstantArray;
@@ -190,7 +190,7 @@ public class LeversRender {
     for (Tensor p : sequence) {
       ScalarTensorFunction scalarTensorFunction = geodesicSpace.curve(origin, p);
       Tensor domain = Subdivide.of(0, 1, 21);
-      Tensor ms = Slash.of(domain.maps(scalarTensorFunction), manifoldDisplay.point2xy());
+      Tensor ms = TensorMap.of(manifoldDisplay.point2xy(), domain.maps(scalarTensorFunction));
       Tensor rgba = COLOR_DATA_GRADIENT.apply(rescale.Get(index));
       graphics.setColor(ColorFormat.toColor(rgba));
       graphics.draw(geometricLayer.toPath2D(ms));
@@ -380,10 +380,10 @@ public class LeversRender {
         manifoldDisplay.equals(Rp2Display.INSTANCE)) {
       TSnMemberQ tSnMemberQ = new TSnMemberQ(p);
       LinearSubspace linearSubspace = LinearSubspace.of(tSnMemberQ::defect, 3);
-      vs = Slash.of(CIRCLE, linearSubspace);
+      vs = TensorMap.of(linearSubspace, CIRCLE);
     } else //
     if (manifoldDisplay instanceof Se2AbstractDisplay) {
-      vs = Slash.of(CIRCLE, PadRight.zeros(3));
+      vs = TensorMap.of(PadRight.zeros(3), CIRCLE);
     }
     // ---
     if (Objects.nonNull(vs)) {
@@ -414,7 +414,7 @@ public class LeversRender {
   public void renderEllipseMahalanobis() {
     if (Tensors.nonEmpty(sequence)) {
       Manifold manifold = manifoldDisplay.manifold();
-      Tensor levers = Slash.of(sequence, manifold.tangentSpace(origin).vectorLog());
+      Tensor levers = TensorMap.of(manifold.tangentSpace(origin).vectorLog(), sequence);
       Mahalanobis mahalanobis = new Mahalanobis(levers);
       renderEllipse(origin, mahalanobis.sigma_inverse());
     }
@@ -435,7 +435,7 @@ public class LeversRender {
   public void renderMahalanobisFormXEV(ColorDataGradient colorDataGradient) {
     if (Tensors.nonEmpty(sequence)) {
       Manifold manifold = manifoldDisplay.manifold();
-      Tensor levers = Slash.of(sequence, manifold.tangentSpace(origin).vectorLog());
+      Tensor levers = TensorMap.of(manifold.tangentSpace(origin).vectorLog(), sequence);
       Mahalanobis mahalanobis = new Mahalanobis(levers);
       renderMahalanobisMatrix(origin, mahalanobis, colorDataGradient);
     }
@@ -444,7 +444,7 @@ public class LeversRender {
   public void renderEllipseMahalanobisP() {
     Manifold manifold = manifoldDisplay.manifold();
     for (Tensor point : sequence) {
-      Tensor levers = Slash.of(sequence, manifold.tangentSpace(point).vectorLog());
+      Tensor levers = TensorMap.of(manifold.tangentSpace(point).vectorLog(), sequence);
       Mahalanobis mahalanobis = new Mahalanobis(levers);
       renderEllipse(point, mahalanobis.sigma_inverse());
     }
@@ -455,7 +455,7 @@ public class LeversRender {
   public void renderInfluenceX(ColorDataGradient colorDataGradient) {
     if (Tensors.nonEmpty(sequence)) {
       Manifold manifold = manifoldDisplay.manifold();
-      Tensor levers = Slash.of(sequence, manifold.tangentSpace(origin).vectorLog());
+      Tensor levers = TensorMap.of(manifold.tangentSpace(origin).vectorLog(), sequence);
       Tensor matrix = InfluenceMatrix.of(levers).matrix();
       // ---
       graphics.setFont(FONT_MATRIX);
@@ -471,7 +471,7 @@ public class LeversRender {
       // Tensor matrix = new HsDesign(vectorLogManifold).matrix(sequence, origin);
       Tensor projections = Tensor.of(sequence.stream() //
           .map(point -> InfluenceMatrix.of( //
-              Slash.of(sequence, manifold.tangentSpace(point).vectorLog())).matrix()));
+              TensorMap.of(manifold.tangentSpace(point).vectorLog(), sequence)).matrix()));
       // ---
       graphics.setFont(FONT_MATRIX);
       int index = 0;

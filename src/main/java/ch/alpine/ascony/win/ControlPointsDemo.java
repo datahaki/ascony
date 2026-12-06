@@ -8,8 +8,8 @@ import ch.alpine.ascony.dis.ManifoldDisplays;
 import ch.alpine.bridge.awt.AwtUtil;
 import ch.alpine.bridge.gfx.GeometricComponent;
 import ch.alpine.sophis.crv.dub.DubinsGenerator;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 
 /** class is used in other projects outside of owl */
@@ -74,7 +74,7 @@ public abstract class ControlPointsDemo extends ManifoldDisplayDemo implements C
 
   /** @param points */
   public final void setGeodesicControlPoints(Tensor points) {
-    setControlPointsSe2(Slash.of(points, manifoldDisplay().point2xya()));
+    setControlPointsSe2(TensorMap.of(manifoldDisplay().point2xya(), points));
   }
 
   @Override

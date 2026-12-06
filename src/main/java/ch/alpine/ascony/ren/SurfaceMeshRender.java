@@ -12,8 +12,8 @@ import ch.alpine.bridge.gfx.RenderInterface;
 import ch.alpine.sophis.crv.d2.SignedCurvature2D;
 import ch.alpine.sophis.srf.SurfaceMesh;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.api.TensorUnaryOperator;
 import ch.alpine.tensor.col.ColorDataGradient;
@@ -34,7 +34,7 @@ public record SurfaceMeshRender(SurfaceMesh surfaceMesh, ColorDataGradient color
   public void render(GeometricLayer geometricLayer, Graphics2D graphics) {
     graphics.setStroke(new BasicStroke());
     for (int[] face : surfaceMesh.faces()) {
-      Tensor polygon = Slash.of(face, surfaceMesh.vrt::get);
+      Tensor polygon = TensorMap.of(surfaceMesh.vrt::get, face);
       Optional<Scalar> optional = SignedCurvature2D.of( //
           polygon.get(0).extract(0, 2), //
           polygon.get(1).extract(0, 2), //

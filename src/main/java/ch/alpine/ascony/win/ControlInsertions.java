@@ -7,7 +7,6 @@ import java.util.List;
 import ch.alpine.sophus.api.GeodesicSpace;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.AdjacentReduce;
 import ch.alpine.tensor.alg.Last;
 
@@ -28,6 +27,6 @@ enum ControlInsertions {
         .forEach(list::add);
     if (1 < tensor.length())
       list.add(Last.of(tensor));
-    return Unprotect.using(list);
+    return Tensor.wrap(list);
   }
 }

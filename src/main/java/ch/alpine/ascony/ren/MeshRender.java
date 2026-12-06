@@ -8,7 +8,7 @@ import ch.alpine.bridge.gfx.GeometricLayer;
 import ch.alpine.bridge.gfx.RenderInterface;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Unprotect;
+import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.chq.FiniteTensorQ;
 import ch.alpine.tensor.col.ColorDataGradient;
 import ch.alpine.tensor.col.ColorFormat;
@@ -29,9 +29,9 @@ public record MeshRender(Tensor[][] array, ColorDataGradient colorDataGradient) 
             FiniteTensorQ.of(pd)) {
           Scalar shading = QuadShading.ANGLE.map(po, p0, p1, pd);
           graphics.setColor(ColorFormat.toColor(colorDataGradient.apply(shading)));
-          graphics.fill(geometricLayer.toPath2D(Unprotect.byRef(po, p0, pd, p1)));
-          graphics.draw(geometricLayer.toPath2D(Unprotect.byRef(p0, po)));
-          graphics.draw(geometricLayer.toPath2D(Unprotect.byRef(p1, po)));
+          graphics.fill(geometricLayer.toPath2D(Tensors.byRef(po, p0, pd, p1)));
+          graphics.draw(geometricLayer.toPath2D(Tensors.byRef(p0, po)));
+          graphics.draw(geometricLayer.toPath2D(Tensors.byRef(p1, po)));
         }
       }
   }
