@@ -1,12 +1,12 @@
 // code by jph, gjoel
 package ch.alpine.ascony.win;
 
-import javax.swing.JButton;
-
 import ch.alpine.ascony.dis.ManifoldDisplay;
 import ch.alpine.ascony.dis.ManifoldDisplays;
-import ch.alpine.bridge.awt.AwtUtil;
 import ch.alpine.bridge.gfx.GeometricComponent;
+import ch.alpine.bridge.ref.ann.ReflectionMarker;
+import ch.alpine.bridge.ref.util.FieldsEditor;
+import ch.alpine.bridge.util.Fuse;
 import ch.alpine.sophis.crv.dub.DubinsGenerator;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
@@ -16,32 +16,45 @@ import ch.alpine.tensor.Tensors;
 public abstract class ControlPointsDemo extends ManifoldDisplayDemo implements ControlPointsInterface {
   private final ControlPointsRender controlPointsRender = new ControlPointsRender(this);
 
+  @ReflectionMarker
+  public static class ClearParam {
+    public transient Fuse clear = Fuse.init();
+  }
+
+  private final ClearParam clearParam = new ClearParam();
+
+  @ReflectionMarker
+  public static class DubinsParam {
+    public transient Fuse dubins = Fuse.init();
+  }
+
+  private final DubinsParam dubinsParam = new DubinsParam();
+
   protected ControlPointsDemo(Object... objects) {
     super(objects);
     final GeometricComponent geometricComponent = geometricComponent();
     geometricComponent.addMouseListener(controlPointsRender.mouseAdapter);
     geometricComponent.addMouseMotionListener(controlPointsRender.mouseAdapter);
     geometricComponent.addRenderInterface(controlPointsRender);
-    if (controlPointType().addRemove()) {
-      AwtUtil.addSeparator(jToolBar());
-      JButton jButton = new JButton("clear");
-      jButton.addActionListener(_ -> controlPointsRender.setControlPointsSe2(Tensors.empty()));
-      jToolBar().add(jButton);
-    }
     {
       boolean hasSe2 = permitted_manifoldDisplays().stream().map(ManifoldDisplays::manifoldDisplay) //
           .filter(ManifoldDisplay::isDubins).findAny().isPresent();
       boolean curvyc = controlPointType().equals(ControlPointType.CURVYCURV);
       if (hasSe2 && curvyc) {
-        JButton jButton = new JButton("dubins");
-        jButton.setToolTipText("project control points to dubins path");
-        jButton.addActionListener(_ -> {
+        FieldsEditor fieldsEditor = registerObject(dubinsParam);
+        fieldsEditor.addUniversalListener(() -> {
           if (manifoldDisplay().isDubins())
             controlPointsRender.setControlPointsSe2( //
                 DubinsGenerator.project(controlPointsRender.getControlPointsSe2()));
         });
-        jToolBar().add(jButton);
       }
+    }
+    if (controlPointType().addRemove()) {
+      FieldsEditor fieldsEditor = registerObject(clearParam);
+      fieldsEditor.addUniversalListener(() -> {
+        if (clearParam.clear.getAndClear())
+          controlPointsRender.setControlPointsSe2(Tensors.empty());
+      });
     }
     geometricComponent.addRenderInterface(controlPointsRender);
   }

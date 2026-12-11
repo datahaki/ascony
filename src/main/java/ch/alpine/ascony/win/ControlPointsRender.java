@@ -77,7 +77,7 @@ class ControlPointsRender implements RenderInterface {
           if (!isPositioningOngoing() && controlPointsInterface.controlPointType().addRemove()) {
             // insert
             if (controlPointsSe2.length() < 2 || !controlPointsInterface.controlPointType().indicateMidpoint()) {
-              controlPointsSe2.points_se2().append(mouse);
+              controlPointsSe2.points_se2().append(mouse.copy());
               min_index = controlPointsSe2.length() - 1;
             } else {
               Midpoints midpoints = new Midpoints();

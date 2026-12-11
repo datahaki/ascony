@@ -2,7 +2,6 @@
 package ch.alpine.ascony.win;
 
 import java.awt.BorderLayout;
-import java.awt.FlowLayout;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.time.Duration;
@@ -15,11 +14,10 @@ import java.util.TimerTask;
 import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JToolBar;
-import javax.swing.ScrollPaneConstants;
+import javax.swing.JSplitPane;
 import javax.swing.WindowConstants;
 
+import ch.alpine.bridge.awt.ColumnPanel;
 import ch.alpine.bridge.awt.WindowClosed;
 import ch.alpine.bridge.gfx.GeometricComponent;
 import ch.alpine.tensor.Throw;
@@ -34,8 +32,9 @@ public class TimerFrame extends JFrame {
     }
   }
 
+  private final JSplitPane jSplitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT);
+  protected final ColumnPanel columnPanel = new ColumnPanel();
   private final JPanel jPanel = new JPanel(new BorderLayout());
-  private final JToolBar jToolBar = new JToolBar();
   private final GeometricComponent geometricComponent = new GeometricComponent();
   private final List<TTWrap> list = new LinkedList<>();
   /** timer thread will be creates only as frame is set
@@ -45,13 +44,15 @@ public class TimerFrame extends JFrame {
   /** frame with repaint rate of 20[Hz] */
   public TimerFrame() {
     setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-    jToolBar.setLayout(new FlowLayout(FlowLayout.LEFT, 5, 0));
-    jToolBar.setFloatable(false);
-    jPanel.add(new JScrollPane(jToolBar, //
-        ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER, //
-        ScrollPaneConstants.HORIZONTAL_SCROLLBAR_ALWAYS), BorderLayout.NORTH);
     jPanel.add(geometricComponent, BorderLayout.CENTER);
-    setContentPane(jPanel);
+    jSplitPane.setContinuousLayout(true);
+    jSplitPane.setRightComponent(jPanel);
+    {
+      JPanel north = new JPanel(new BorderLayout());
+      north.add(columnPanel, BorderLayout.NORTH);
+      jSplitPane.setLeftComponent(north);
+    }
+    setContentPane(jSplitPane);
     addWindowListener(new WindowAdapter() {
       @Override
       public void windowOpened(WindowEvent e) {
@@ -75,10 +76,6 @@ public class TimerFrame extends JFrame {
     WindowClosed.runs(this, () -> timer.cancel());
   }
 
-  public final JToolBar jToolBar() {
-    return jToolBar;
-  }
-
   public final GeometricComponent geometricComponent() {
     return geometricComponent;
   }
@@ -88,7 +85,7 @@ public class TimerFrame extends JFrame {
   protected final void addWest(JComponent jComponent) {
     Throw.unless(west_available);
     west_available = false;
-    jPanel.add(jComponent, BorderLayout.WEST);
+    jPanel.add(jComponent, BorderLayout.NORTH);
   }
 
   public final void close() {

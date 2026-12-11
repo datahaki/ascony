@@ -10,7 +10,7 @@ import ch.alpine.bridge.lang.FriendlyFormat;
 import ch.alpine.bridge.pro.WindowProvider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.ref.util.FieldsEditor;
-import ch.alpine.bridge.ref.util.ToolbarFieldsEditor;
+import ch.alpine.bridge.ref.util.PanelFieldsEditor;
 
 public class AbstractDemo extends TimerFrame implements WindowProvider {
   /** helper class to store and restore parameters of instances of {@link AbstractDemo} */
@@ -33,8 +33,15 @@ public class AbstractDemo extends TimerFrame implements WindowProvider {
     resourceLocator.tryLoad(objectsParam);
     WindowClosed.runs(this, () -> resourceLocator.trySave(objectsParam));
     for (Object object : objects)
-      map.put(object, ToolbarFieldsEditor.addToComponent(object, jToolBar()));
+      registerObject(object);
     setTitle(FriendlyFormat.defaultTitle(getClass()));
+  }
+
+  protected FieldsEditor registerObject(Object object) {
+    PanelFieldsEditor panelFieldsEditor = PanelFieldsEditor.single(object);
+    columnPanel.add(panelFieldsEditor.getJComponent());
+    map.put(object, panelFieldsEditor);
+    return panelFieldsEditor;
   }
 
   /** @param object instance supplied to the constructor
