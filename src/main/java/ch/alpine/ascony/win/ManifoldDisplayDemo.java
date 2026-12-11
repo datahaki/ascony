@@ -53,7 +53,7 @@ public abstract class ManifoldDisplayDemo extends AbstractDemo implements Render
         listeners.forEach(listener -> listener.accept(selected));
       });
       jTabbedPane.setTabLayoutPolicy(JTabbedPane.SCROLL_TAB_LAYOUT);
-      getWindow().addWest(jTabbedPane);
+      getWindow().addNorth(jTabbedPane);
     }
     geometricComponent.addRenderInterface(this);
     Tensor pvm = PvmBuilder.rhs().setOffset(300, 300).setPerPixel(RealScalar.of(100)).digest();

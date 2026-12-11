@@ -14,12 +14,15 @@ import java.util.TimerTask;
 import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.JSplitPane;
 import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.awt.ColumnPanel;
 import ch.alpine.bridge.awt.WindowClosed;
 import ch.alpine.bridge.gfx.GeometricComponent;
+import ch.alpine.bridge.pro.CopyExportToolbar;
+import ch.alpine.bridge.ref.FieldsEditorParam;
 import ch.alpine.tensor.Throw;
 
 public class TimerFrame extends JFrame {
@@ -48,9 +51,14 @@ public class TimerFrame extends JFrame {
     jSplitPane.setContinuousLayout(true);
     jSplitPane.setRightComponent(jPanel);
     {
-      JPanel north = new JPanel(new BorderLayout());
-      north.add(columnPanel, BorderLayout.NORTH);
-      jSplitPane.setLeftComponent(north);
+      JPanel editor = new JPanel(new BorderLayout());
+      editor.add(BorderLayout.NORTH, CopyExportToolbar.of(jSplitPane));
+      JScrollPane jScrollPane = FieldsEditorParam.GLOBAL.createJScrollPane(columnPanel);
+      editor.add(BorderLayout.CENTER, jScrollPane);
+      jSplitPane.setLeftComponent(editor);
+      // panelFieldsEditor.addUniversalListener(() -> receive(function.get()));
+      // panelFieldsEditor.updateJComponents();
+      jSplitPane.setDividerSize(FieldsEditorParam.GLOBAL.jSplitPane_dividerSize);
     }
     setContentPane(jSplitPane);
     addWindowListener(new WindowAdapter() {
@@ -80,11 +88,11 @@ public class TimerFrame extends JFrame {
     return geometricComponent;
   }
 
-  private boolean west_available = true;
+  private boolean north_available = true;
 
-  protected final void addWest(JComponent jComponent) {
-    Throw.unless(west_available);
-    west_available = false;
+  protected final void addNorth(JComponent jComponent) {
+    Throw.unless(north_available);
+    north_available = false;
     jPanel.add(jComponent, BorderLayout.NORTH);
   }
 
