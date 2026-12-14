@@ -41,17 +41,17 @@ public class ResourceIndexBuilder {
 
   void check(Path folder) {
     try {
-      for (final Path file : Files.list(folder).toList()) {
-        if (Files.isDirectory(file))
-          check(file);
+      for (final Path path : Files.list(folder).toList()) {
+        if (Files.isDirectory(path))
+          check(path);
         else {
-          if (file.getFileName().toString().equals(FILENAME)) {
+          if (path.getFileName().toString().equals(FILENAME)) {
             // System.err.println("skip " + file);
           } else {
-            String suffix = file.toString().substring(length);
-            Path path = root.resolve(suffix);
-            if (!Files.isRegularFile(path))
-              System.err.println(path);
+            String suffix = path.toString().substring(length);
+            Path node = root.resolve(suffix);
+            if (!Files.isRegularFile(node))
+              System.err.println(node);
             list.add(suffix);
           }
         }
