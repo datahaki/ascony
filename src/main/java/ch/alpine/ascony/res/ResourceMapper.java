@@ -5,8 +5,8 @@ import java.awt.image.BufferedImage;
 import java.util.Collections;
 import java.util.List;
 
+import ch.alpine.extern.ResourceData;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.ResourceData;
 import ch.alpine.tensor.io.Import;
 
 public class ResourceMapper {

@@ -5,10 +5,10 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.function.Function;
 
+import ch.alpine.extern.Cache;
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.ext.Cache;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.lie.rot.CirclePoints;
 
 /** class does not have a public constructor

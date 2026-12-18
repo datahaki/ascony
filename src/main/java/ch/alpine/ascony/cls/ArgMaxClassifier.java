@@ -4,11 +4,11 @@ package ch.alpine.ascony.cls;
 import java.util.Optional;
 import java.util.stream.IntStream;
 
+import ch.alpine.extern.ArgMax;
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.ArgMax;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.io.Primitives;
 import ch.alpine.tensor.red.Max;
 import ch.alpine.tensor.sca.Clips;

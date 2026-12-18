@@ -4,11 +4,11 @@ package ch.alpine.ascony.win;
 import java.io.Serializable;
 import java.util.Optional;
 
+import ch.alpine.extern.ArgMin;
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.ArgMin;
-import ch.alpine.tensor.ext.PackageTestAccess;
 
 record ArgMinValue(int index, Scalar value) implements Serializable {
   /** @param tensor

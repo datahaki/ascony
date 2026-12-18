@@ -1,10 +1,10 @@
 // code by jph
 package ch.alpine.ascony.crv;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Join;
-import ch.alpine.tensor.ext.Integers;
 
 /** closed non-intersecting curve
  * 
