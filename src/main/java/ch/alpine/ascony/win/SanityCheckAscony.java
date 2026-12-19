@@ -7,7 +7,7 @@ import java.awt.image.BufferedImage;
 
 import ch.alpine.ascony.dis.ManifoldDisplays;
 import ch.alpine.bridge.gfx.GeometricComponent;
-import ch.alpine.bridge.io.GitHubCI;
+import ch.alpine.bridge.io.ConsoleLogger;
 import ch.alpine.bridge.pro.SanityCheckRunProvider;
 import ch.alpine.bridge.pro.WindowProvider;
 import ch.alpine.bridge.ref.util.ObjectProperties;
@@ -27,7 +27,7 @@ public class SanityCheckAscony extends SanityCheckRunProvider {
       subcheck(windowProvider);
       RandomFieldsAssignment.of(abstractDemo.objectsParam).randomize(limit) //
           .forEach(obj -> {
-            GitHubCI.INFO.println(ObjectProperties.list(obj));
+            ConsoleLogger.INFO.github(ObjectProperties.list(obj));
             subcheck(windowProvider);
           });
     } else
@@ -56,7 +56,7 @@ public class SanityCheckAscony extends SanityCheckRunProvider {
           manifoldDisplayDemo.fieldsEditor(object).notifyUniversalListeners();
         geometricComponent.printAll(graphics);
       } catch (Exception exception) {
-        GitHubCI.SEVERE.println( //
+        ConsoleLogger.SEVERE.github( //
             manifoldDisplayDemo.getClass().getName() + " :: " + //
                 manifoldDisplays + " :: " + //
                 ObjectProperties.list(manifoldDisplayDemo.objectsParam));
