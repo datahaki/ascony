@@ -1,6 +1,7 @@
 // code by jph, gjoel
 package ch.alpine.ascony.win;
 
+import java.awt.Dimension;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.util.Collection;
@@ -55,6 +56,7 @@ public abstract class ManifoldDisplayDemo extends AbstractDemo implements Render
       jTabbedPane.setTabLayoutPolicy(JTabbedPane.SCROLL_TAB_LAYOUT);
       getWindow().addNorth(jTabbedPane);
     }
+    jTabbedPane.setMinimumSize(new Dimension(100, 100));
     geometricComponent.addRenderInterface(this);
     Tensor pvm = PvmBuilder.rhs().setOffset(300, 300).setPerPixel(RealScalar.of(100)).digest();
     geometricComponent.setModel2Pixel(pvm);

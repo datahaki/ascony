@@ -2,18 +2,29 @@
 package ch.alpine.ascony.msh;
 
 import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Tensor;
 
+/** Careful: this is not Mathematica::Thinning */
 public enum Thinning {
   ;
   /** @param tensor
-   * @param delta
-   * @return */
-  public static Tensor of(Tensor tensor, int delta) {
-    return Tensor.of(IntStream.iterate(0, i -> i + delta) //
-        .limit(tensor.length() / delta) //
-        .mapToObj(tensor::get));
+   * @param stride positive
+   * @return
+   * @throws exception */
+  public static Tensor of(Tensor tensor, int stride) {
+    int length = tensor.length() / stride;
+    return Tensor.of(stream(tensor, stride), length);
+  }
+
+  public static Stream<Tensor> stream(Tensor tensor, int stride) {
+    Integers.requirePositive(stride);
+    int length = tensor.length() / stride;
+    return IntStream.iterate(0, i -> i + stride) //
+        .limit(length) //
+        .mapToObj(tensor::get);
   }
 
   /** @param forward
