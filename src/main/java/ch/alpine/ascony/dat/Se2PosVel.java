@@ -20,8 +20,8 @@ public record Se2PosVel(Tensor points) {
         .skip(skip) //
         .limit(maxSize) //
         .map(pv -> Tensors.of( //
-            manifoldDisplay.xya2point(pv.get(0)), //
-            manifoldDisplay.uvw2log(pv.get(1)))));
+            manifoldDisplay.xya2point(pv.ref(0)), //
+            manifoldDisplay.uvw2log(pv.ref(1)))));
   }
 
   public int length() {

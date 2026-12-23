@@ -50,6 +50,7 @@ import ch.alpine.tensor.col.ColorDataIndexed;
 import ch.alpine.tensor.col.ColorFormat;
 import ch.alpine.tensor.col.CyclicColorDataIndexed;
 import ch.alpine.tensor.col.LinearColorDataGradient;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.lie.rot.CirclePoints;
 import ch.alpine.tensor.mat.DiagonalMatrix;
 import ch.alpine.tensor.mat.ev.Eigensystem;
@@ -237,8 +238,8 @@ public class LeversRender {
       geometricLayer.pushMatrix(matrix);
       Path2D path2d = geometricLayer.toPath2D(shape, true);
       Rectangle rectangle = path2d.getBounds();
-      Scalar rounded = Round._2.apply(weights.Get(myI.getAndIncrement()));
-      String string = " " + rounded.toString();
+      Scalar rounded = DecimalForm._2.apply(weights.Get(myI.getAndIncrement()));
+      String string = " " + rounded;
       int pix = rectangle.x + rectangle.width;
       int piy = rectangle.y + rectangle.height + (-rectangle.height + fheight) / 2;
       TextContour.of(graphics).draw(string, pix, piy);

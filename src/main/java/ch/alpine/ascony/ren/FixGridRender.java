@@ -41,11 +41,11 @@ public class FixGridRender implements RenderInterface, Serializable {
    * @param color of grid lines */
   public FixGridRender(Tensor x, Tensor y, Color color) {
     this.x_grid = x.maps(N.DOUBLE);
-    x_lo = (Scalar) x_grid.stream().reduce(Min::of).get();
-    x_hi = (Scalar) x_grid.stream().reduce(Max::of).get();
+    x_lo = (Scalar) Min.of(x_grid);
+    x_hi = (Scalar) Max.of(x_grid);
     this.y_grid = y.maps(N.DOUBLE);
-    y_lo = (Scalar) y_grid.stream().reduce(Min::of).get();
-    y_hi = (Scalar) y_grid.stream().reduce(Max::of).get();
+    y_lo = (Scalar) Min.of(y_grid);
+    y_hi = (Scalar) Max.of(y_grid);
     this.color = Objects.requireNonNull(color);
   }
 
