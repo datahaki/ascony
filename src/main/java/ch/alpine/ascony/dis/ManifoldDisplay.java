@@ -97,6 +97,10 @@ public interface ManifoldDisplay {
     return null;
   }
 
+  default LineDistance segmentDistance() {
+    return null;
+  }
+
   default TensorUnaryOperator point2xy() {
     return this::point2xy;
   }

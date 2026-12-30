@@ -3,7 +3,6 @@ package ch.alpine.ascony.crv;
 
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.lie.rot.CirclePoints;
 import ch.alpine.tensor.red.Times;
 
@@ -22,6 +21,6 @@ public enum EllipsePoints {
    * @param height
    * @return */
   public static Tensor of(int n, Scalar width, Scalar height) {
-    return of(n, Tensors.of(width, height));
+    return of(n, Tensor.wrap(width, height));
   }
 }

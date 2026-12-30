@@ -5,6 +5,7 @@ import ch.alpine.sophus.api.GeodesicSpace;
 import ch.alpine.sophus.api.LineDistance;
 import ch.alpine.sophus.hs.rpn.HemisphereRandomSample;
 import ch.alpine.sophus.hs.s.SnLineDistance;
+import ch.alpine.sophus.hs.s.SnSegmentDistance;
 import ch.alpine.sophus.hs.s.Sphere;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensor;
@@ -41,6 +42,11 @@ public abstract class SnDisplay implements ManifoldDisplay {
   @Override // from ManifoldDisplay
   public final LineDistance lineDistance() {
     return SnLineDistance.INSTANCE;
+  }
+
+  @Override
+  public LineDistance segmentDistance() {
+    return SnSegmentDistance.INSTANCE;
   }
 
   @Override // from ManifoldDisplay

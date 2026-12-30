@@ -4,7 +4,6 @@ package ch.alpine.ascony.crv;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.ConstantArray;
 import ch.alpine.tensor.alg.Flatten;
 import ch.alpine.tensor.lie.rot.CirclePoints;
@@ -19,7 +18,7 @@ public enum StarPoints {
    * @param lo
    * @return (n * 2) x 2 matrix */
   public static Tensor of(int n, Scalar hi, Scalar lo) {
-    return Times.of(Flatten.of(ConstantArray.of(Tensors.of(hi, lo), n)), CirclePoints.of(n * 2));
+    return Times.of(Flatten.of(ConstantArray.of(Tensor.wrap(hi, lo), n)), CirclePoints.of(n * 2));
   }
 
   /** @param n

@@ -103,7 +103,7 @@ public class S2Display extends SnDisplay {
         frame.get(1).extract(0, 2))));
     skew.set(RealScalar.ONE, 2, 2);
     Scalar r = PERSPECTIVE_Z.rescale(xyz.Get(2)); // shrink the frame
-    skew = Times.of(Tensors.of(r, r, RealScalar.ONE), skew);
+    skew = Times.of(Tensor.wrap(r, r, RealScalar.ONE), skew);
     // IO.println(Pretty.of(skew.maps(Round._3)));
     return Se2Matrix.translation(point2xy(xyz)).dot(skew);
   }

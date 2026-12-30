@@ -8,7 +8,6 @@ import ch.alpine.bridge.gfx.GeometricLayer;
 import ch.alpine.bridge.gfx.RenderInterface;
 import ch.alpine.sophus.hs.h.HWeierstrassCoordinate;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Subdivide;
 import ch.alpine.tensor.sca.pow.Power;
 
@@ -20,7 +19,7 @@ enum H1Background implements RenderInterface {
 
   @Override
   public void render(GeometricLayer geometricLayer, Graphics2D graphics) {
-    Tensor points = Tensor.of(H1_DOMAIN.maps(Tensors::of).stream() //
+    Tensor points = Tensor.of(H1_DOMAIN.maps(Tensor::wrap).stream() //
         .map(HWeierstrassCoordinate::new) //
         .map(HWeierstrassCoordinate::toPoint));
     // ---

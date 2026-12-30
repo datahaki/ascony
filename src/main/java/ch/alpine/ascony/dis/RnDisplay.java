@@ -11,6 +11,7 @@ import ch.alpine.sophus.api.GeodesicSpace;
 import ch.alpine.sophus.api.LineDistance;
 import ch.alpine.sophus.lie.rn.RnGroup;
 import ch.alpine.sophus.lie.rn.RnLineDistance;
+import ch.alpine.sophus.lie.rn.RnSegmentDistance;
 import ch.alpine.sophus.lie.se2.Se2Matrix;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensor;
@@ -90,6 +91,11 @@ public abstract class RnDisplay implements ManifoldDisplay {
   @Override // from ManifoldDisplay
   public final LineDistance lineDistance() {
     return RnLineDistance.INSTANCE;
+  }
+
+  @Override
+  public LineDistance segmentDistance() {
+    return RnSegmentDistance.INSTANCE;
   }
 
   @Override // from ManifoldDisplay
