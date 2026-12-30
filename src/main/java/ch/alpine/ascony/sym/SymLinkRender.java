@@ -16,6 +16,7 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.chq.ExactScalarQ;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.lie.rot.CirclePoints;
 import ch.alpine.tensor.sca.Round;
 
@@ -98,6 +99,6 @@ class SymLinkRender implements RenderInterface {
 
   public static String nice(Scalar scalar, int maxLength) {
     String string = scalar.toString();
-    return maxLength < string.length() ? scalar.maps(Round._4).toString() : string;
+    return maxLength < string.length() ? scalar.maps(DecimalForm._4).toString() : string;
   }
 }
