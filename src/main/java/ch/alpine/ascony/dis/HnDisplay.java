@@ -57,7 +57,7 @@ public abstract class HnDisplay implements ManifoldDisplay {
   public final LineDistance lineDistance() {
     return HLineDistance.INSTANCE;
   }
-  
+
   @Override
   public LineDistance segmentDistance() {
     return HSegmentDistance.INSTANCE;
