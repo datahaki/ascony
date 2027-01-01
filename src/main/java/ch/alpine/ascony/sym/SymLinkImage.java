@@ -33,7 +33,7 @@ public class SymLinkImage {
   private static final Font FONT = new Font(Font.DIALOG, Font.PLAIN, 22);
   // ---
   private final BufferedImage bufferedImage;
-  private final GeometricLayer geometricLayer = new GeometricLayer(MODEL2PIXEL);
+  private final GeometricLayer geometricLayer = GeometricLayer.of(MODEL2PIXEL);
   private int minx = Integer.MAX_VALUE;
   private int maxx = 0;
 

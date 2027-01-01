@@ -5,6 +5,7 @@ import ch.alpine.ascony.crv.StarPoints;
 import ch.alpine.sophus.api.GeodesicSpace;
 import ch.alpine.sophus.api.LineDistance;
 import ch.alpine.sophus.hs.h.HLineDistance;
+import ch.alpine.sophus.hs.h.HSegmentDistance;
 import ch.alpine.sophus.hs.h.Hyperboloid;
 import ch.alpine.sophus.lie.se2.Se2Matrix;
 import ch.alpine.tensor.Tensor;
@@ -55,6 +56,11 @@ public abstract class HnDisplay implements ManifoldDisplay {
   @Override // from ManifoldDisplay
   public final LineDistance lineDistance() {
     return HLineDistance.INSTANCE;
+  }
+  
+  @Override
+  public LineDistance segmentDistance() {
+    return HSegmentDistance.INSTANCE;
   }
 
   @Override

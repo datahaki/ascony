@@ -60,7 +60,7 @@ class ManifoldDisplaysTest {
   @ParameterizedTest
   @EnumSource
   void testBackground(ManifoldDisplays manifoldDisplays) {
-    GeometricLayer geometricLayer = new GeometricLayer(PvmBuilder.rhs().digest());
+    GeometricLayer geometricLayer = GeometricLayer.of(PvmBuilder.rhs().digest());
     BufferedImage bufferedImage = new BufferedImage(300, 300, BufferedImage.TYPE_INT_ARGB);
     Graphics2D graphics = bufferedImage.createGraphics();
     manifoldDisplays.manifoldDisplay().background().render(geometricLayer, graphics);
